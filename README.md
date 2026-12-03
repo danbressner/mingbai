@@ -127,7 +127,7 @@ and trap sentences in the benchmark), and sense selection for ordinary words.
 
 ## Data and licences
 
-The code is licensed under **GPL-3.0-or-later** (see [LICENSE](LICENSE)).
+The code is licensed under **GPL-3.0-or-later** (see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT)).
 Bundled data keeps its own licence. Full details and attributions are in
 [NOTICE.md](NOTICE.md).
 
