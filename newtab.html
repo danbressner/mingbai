@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="icons/icon32.png" />
+    <title>New Tab</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0 auto; max-width: 880px; padding: 56px 20px 64px;
+        background: #0d0d0d; color: #f0efec;
+        font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+      }
+      h1 { font-size: 30px; margin: 0; font-weight: 650; }
+      .date { color: #898781; margin-top: 4px; }
+      .cta-row { display: flex; gap: 10px; margin: 24px 0 36px; flex-wrap: wrap; }
+      .cta {
+        background: #1a1a19; border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 10px; padding: 14px 18px; cursor: pointer; color: #f0efec;
+        font-size: 14px; text-decoration: none; display: block;
+      }
+      .cta b { font-size: 20px; display: block; }
+      .cta.primary { background: #1c5cab; border-color: #2a78d6; }
+      h2 { font-size: 14px; color: #c3c2b7; margin: 28px 0 10px; font-weight: 600; letter-spacing: 0.5px; }
+      .sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+      .site {
+        background: #1a1a19; border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 10px; padding: 12px 14px; text-decoration: none; color: #f0efec;
+      }
+      .site:hover { border-color: #3987e5; }
+      .site .n { font-weight: 600; }
+      .site .d { color: #898781; font-size: 12.5px; margin-top: 2px; }
+      .lvl {
+        float: right; font-size: 10px; font-weight: 700; padding: 1px 7px;
+        border-radius: 8px; color: #15161a;
+      }
+      .lvl-easy { background: #7ed98a; }
+      .lvl-mid { background: #d9cf6f; }
+      .lvl-hard { background: #d9846f; }
+      .tip { color: #6c6d74; font-size: 12.5px; margin-top: 28px; }
+    </style>
+  </head>
+  <body>
+    <h1 id="greet">你好！</h1>
+    <div class="date" id="date"></div>
+    <div class="cta-row">
+      <a class="cta primary" id="reviewCta" href="review.html"><b id="due">…</b>cards due — review now</a>
+      <a class="cta" href="stats.html"><b id="streak">…</b>day streak — see stats</a>
+      <a class="cta" href="grammar.html"><b>📖</b>grammar reference</a>
+      <a class="cta" href="talk.html"><b>💬</b>对话 — talk with 小明</a>
+    </div>
+    <h2>读点什么？ READ SOMETHING AT YOUR LEVEL</h2>
+    <div class="sites" id="sites"></div>
+    <div class="tip">Open anything and hover to read. Use 📊 in the Mingbai popup to check if a page fits your level. · To get your old new-tab page back, remove "chrome_url_overrides" from manifest.json.</div>
+    <script type="module" src="newtab.js"></script>
+  </body>
+</html>

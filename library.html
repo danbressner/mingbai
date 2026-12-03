@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="icons/icon32.png" />
+    <title>Mingbai — Library</title>
+    <style>
+      :root { color-scheme: dark; --ease: cubic-bezier(.22,1,.36,1); --spring: cubic-bezier(.34,1.56,.64,1); }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body { margin: 0; background: #0f1116; color: #e8e8ea; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif; display: flex; overflow: hidden; }
+      .han { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      main { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; }
+      .bar { padding: 22px 30px 14px; border-bottom: 1px solid #1f222b; }
+      .titlerow { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+      h1 { margin: 0; font-size: 22px; font-weight: 600; }
+      h1 .han { color: #6fb3b8; font-size: 18px; margin-left: 8px; font-weight: 500; }
+      .count { color: #898b94; font-size: 13px; }
+      .links { margin-left: auto; font-size: 12.5px; }
+      .links a { color: #6fc3ff; text-decoration: none; margin-left: 14px; }
+      .search { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .search input {
+        flex: 1; min-width: 240px; background: #171a21; border: 1.5px solid #2a2e3a; border-radius: 11px;
+        color: #e8e8ea; font: inherit; font-size: 15px; padding: 10px 14px; outline: none; transition: border-color .2s;
+      }
+      .search input:focus { border-color: #6fb3b8; }
+      select { background: #171a21; border: 1.5px solid #2a2e3a; border-radius: 10px; color: #c9cbd3; font: inherit; font-size: 13px; padding: 9px 10px; }
+      .tabs { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
+      .tab, .chip {
+        background: none; border: 1.5px solid #2a2e3a; border-radius: 99px; color: #898b94;
+        font: inherit; font-size: 13px; padding: 6px 14px; cursor: pointer; transition: all .2s var(--ease);
+      }
+      .tab b { color: #c9cbd3; font-weight: 600; margin-left: 6px; font-variant-numeric: tabular-nums; }
+      .tab:hover, .chip:hover { border-color: #4a5063; color: #c9cbd3; }
+      .tab.on { border-color: #f0c674; color: #f0c674; background: rgba(240,198,116,.08); }
+      .tab.on b { color: #f0c674; }
+      .chip { font-size: 12px; padding: 4px 11px; }
+      .chip.on { border-color: #6fb3b8; color: #e8e8ea; background: rgba(111,179,184,.1); }
+      .sep { width: 1px; height: 20px; background: #2a2e3a; margin: 0 4px; }
+
+      .grid { flex: 1; overflow-y: auto; padding: 20px 30px 60px; display: grid; gap: 12px; align-content: start; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .grid.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+      .grid.chars { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+      .tile {
+        position: relative; background: #171a21; border: 1.5px solid #262a35; border-radius: 14px;
+        padding: 14px 14px 12px; cursor: pointer; text-align: left; color: inherit; font: inherit;
+        transition: border-color .2s, transform .2s var(--ease), background .2s;
+        animation: tilein .4s var(--ease) backwards;
+      }
+      @keyframes tilein { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+      .tile:hover { border-color: #4a5063; transform: translateY(-2px); }
+      .tile.sel { border-color: #f0c674; background: #1d2029; }
+      .tile .w { font-size: 30px; font-weight: 600; line-height: 1.2; }
+      .tile.c { text-align: center; padding: 12px 8px 10px; }
+      .tile.c .w { font-size: 40px; }
+      .tile .p { color: #6fc3ff; font-size: 12.5px; margin-top: 2px; }
+      .tile .g { color: #a9acb6; font-size: 12.5px; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px; }
+      .tile.c .g { -webkit-line-clamp: 1; min-height: 0; }
+      .tile .n { font-size: 11px; color: #6c7080; margin-top: 4px; }
+      .tile .name { font-size: 15px; color: #e0a271; font-weight: 600; }
+      .tile .zh { font-size: 15px; color: #d8dae0; margin-top: 4px; }
+      .tile .line { font-size: 17px; line-height: 1.6; color: #e8e8ea; }
+      .tile .tx { font-size: 12.5px; color: #a9acb6; margin-top: 6px; font-style: italic; }
+      .meter { height: 4px; background: #2a2e3a; border-radius: 99px; margin-top: 10px; overflow: hidden; }
+      .meter i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #6fb3b8, #7ed98a); }
+      .dot { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 50%; }
+      .dot.due { background: #f0c674; box-shadow: 0 0 0 4px rgba(240,198,116,.15); }
+      .dot.leech { background: #e06c6c; }
+      .badge { position: absolute; top: 9px; right: 24px; font-size: 10px; color: #898b94; border: 1px solid #2a2e3a; border-radius: 8px; padding: 0 6px; }
+      .dot + .badge, .badge:only-of-type { right: 24px; }
+      .none { grid-column: 1 / -1; color: #898b94; text-align: center; padding: 70px 0; line-height: 1.7; }
+
+      aside { width: 400px; flex: none; height: 100%; overflow-y: auto; background: #13151b; border-left: 1px solid #23252d; padding: 26px 24px 40px; }
+      aside .hint { color: #6c7080; text-align: center; margin-top: 120px; line-height: 1.7; }
+      .big { font-size: 76px; font-weight: 600; line-height: 1.15; }
+      .big.s { font-size: 26px; line-height: 1.6; }
+      .dpy { color: #6fc3ff; font-size: 19px; margin-top: 2px; }
+      .dsub { color: #898b94; font-size: 12.5px; margin-top: 4px; }
+      .tools { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+      .icon { background: none; border: 1px solid #34353c; color: #c3c2b7; border-radius: 99px; padding: 5px 13px; font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s, color .15s; }
+      .icon:hover { border-color: #6fc3ff; color: #6fc3ff; }
+      h4 { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #e0a271; margin: 22px 0 8px; font-weight: 600; }
+      .defs div { color: #cfd0d4; margin: 2px 0; }
+      .ctx { font-size: 17px; line-height: 1.8; color: #b8b9be; background: #17181c; border-radius: 12px; padding: 10px 14px; }
+      .ctx mark { background: rgba(240,198,116,.22); color: #f0c674; border-radius: 4px; padding: 1px 3px; }
+      .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+      .pill { background: #171a21; border: 1.5px solid #2a2e3a; border-radius: 10px; padding: 4px 11px; font: inherit; color: #e8e8ea; cursor: pointer; font-size: 17px; transition: border-color .15s; }
+      .pill small { font-size: 11.5px; color: #898b94; margin-left: 6px; }
+      .pill:hover { border-color: #6fb3b8; }
+      .state { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .state div { background: #1b1d25; border-radius: 10px; padding: 9px 6px; text-align: center; }
+      .state b { display: block; font-size: 16px; font-weight: 600; }
+      .state span { font-size: 10px; color: #898b94; letter-spacing: .05em; text-transform: uppercase; }
+      .strokes { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+      .strokes div { width: 92px; height: 92px; border: 1px solid #2c2d32; border-radius: 10px; }
+      .layer { padding: 7px 0; border-top: 1px solid #23252d; }
+      .layer .z { font-size: 17px; }
+      .layer .e { color: #898b94; font-size: 12.5px; }
+      .t1 { color: #e06c6c; } .t2 { color: #78c878; } .t3 { color: #6fa8ff; } .t4 { color: #c08ae0; } .t5 { color: #b8b9be; }
+      @media (max-width: 900px) { body { flex-direction: column; overflow: auto; } main, aside { height: auto; } aside { width: 100%; border-left: 0; border-top: 1px solid #23252d; } .grid { overflow: visible; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="bar">
+        <div class="titlerow">
+          <h1>Library<span class="han">词库</span></h1>
+          <span class="count" id="count"></span>
+          <span class="links"><a href="map.html">Routes</a><a href="review.html">Review</a><a href="stats.html">Stats</a></span>
+        </div>
+        <div class="search">
+          <input id="q" type="search" placeholder="Search characters, pinyin (tones optional) or English…" autofocus />
+          <select id="hsk" title="HSK level"></select>
+          <select id="from" title="Article it came from"></select>
+          <select id="sort" title="Sort"></select>
+        </div>
+        <div class="tabs" id="tabs"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </main>
+    <aside id="detail"><div class="hint">Pick anything on the left to see where you met it, what it's made of, and how well you know it.</div></aside>
+    <script src="lib/vendor/hanzi-writer.min.js"></script>
+    <script type="module" src="library.js"></script>
+  </body>
+</html>

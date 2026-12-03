@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Mingbai — Chinese Reading Companion",
+  "version": "0.1.0",
+  "description": "Learn Chinese from the real Chinese internet: turn any article into a guided route, with a hover dictionary, grammar detection and spaced reviews.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "alarms", "unlimitedStorage", "notifications"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mingbai",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "commands": {
+    "toggle-lookup": {
+      "suggested_key": { "default": "Alt+M" },
+      "description": "Toggle Chinese hover lookup on/off"
+    },
+    "toggle-gloss": {
+      "suggested_key": { "default": "Alt+G" },
+      "description": "Toggle inline glosses on unknown words"
+    }
+  }
+}

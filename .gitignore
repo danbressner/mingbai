@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+
+# test browser and its throwaway output
+tools/.chrome/
+captures/
+
+# video: rendered output and the generated soundtrack
+video/out/
+video/public/track.wav

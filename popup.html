@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="icons/icon32.png" />
+    <style>
+      body {
+        width: 300px; margin: 0; padding: 14px;
+        background: #1c1d21; color: #e8e8ea;
+        font: 13px/1.45 -apple-system, "Helvetica Neue", "PingFang SC", sans-serif;
+      }
+      .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+      h1 { font-size: 15px; margin: 0; display: flex; align-items: center; }
+      .label { color: #9a9ba2; font-size: 11px; }
+      button {
+        background: #2f6fed; color: #fff; border: 0; border-radius: 7px;
+        padding: 8px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
+      }
+      button.secondary { background: #2c2d32; color: #c3c2b7; }
+      button.secondary:hover { color: #e8e8ea; }
+      .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+      .nav button { padding: 9px 6px; }
+      #review { width: 100%; padding: 11px 0; font-size: 13px; margin-bottom: 10px; }
+      .pills { display: flex; gap: 6px; margin-bottom: 10px; }
+      .pill {
+        flex: 1; background: #2c2d32; color: #9a9ba2; border: 1px solid #3a3b40;
+        border-radius: 14px; padding: 6px 0; font-size: 11.5px; cursor: pointer; text-align: center;
+      }
+      .pill.on { background: rgba(47,111,237,0.22); border-color: #2f6fed; color: #e8e8ea; }
+      #gear {
+        background: none; border: 0; color: #8a8b92; font-size: 15px;
+        cursor: pointer; padding: 2px 4px; margin-left: auto;
+      }
+      #gear:hover { color: #e8e8ea; }
+      .switch { position: relative; width: 36px; height: 20px; flex: none; }
+      .switch input { opacity: 0; width: 0; height: 0; }
+      .slider { position: absolute; inset: 0; background: #3a3b40; border-radius: 10px; transition: 0.15s; cursor: pointer; }
+      .slider:before { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; left: 2px; top: 2px; background: #fff; transition: 0.15s; }
+      input:checked + .slider { background: #2f6fed; }
+      input:checked + .slider:before { transform: translateX(16px); }
+      ul { list-style: none; margin: 0 0 4px; padding: 0; }
+      li { padding: 5px 0; border-bottom: 1px solid #2c2d32; display: flex; align-items: baseline; }
+      li .w { font-size: 15px; margin-right: 6px; }
+      li .p { color: #6fc3ff; font-size: 12px; margin-right: 6px; }
+      li .d { color: #a7a8ae; font-size: 11px; }
+      #analysis { display: none; background: #2c2d32; border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.6; }
+      .hint { color: #6c6d74; font-size: 10.5px; margin-top: 8px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <h1><img src="icons/icon32.png" width="20" height="20" style="vertical-align:-3px;margin-right:7px" alt="" />明白</h1>
+      <label class="switch" title="Lookup on/off (Alt+M)">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+      <button id="gear" title="All settings">⚙️</button>
+    </div>
+
+    <button id="review">Review</button>
+
+    <div class="pills">
+      <div class="pill" id="pillGloss" title="Gloss unknown words (Alt+G)">✍️ gloss</div>
+      <div class="pill" id="pillZebra" title="Show word boundaries">▦ zebra</div>
+      <div class="pill" id="pillDock" title="Dock popup in corner">⌟ dock</div>
+    </div>
+
+    <button id="study" style="width:100%;margin-bottom:10px;background:#f0c674;color:#15161a;font-weight:600">🎮 Study this page</button>
+    <div class="row" style="margin-bottom:10px">
+      <button id="analyze" class="secondary" style="flex:1">📊 Analyze page</button>
+      <button id="quiz" class="secondary" style="flex:1">🧠 Quiz me</button>
+    </div>
+    <div id="analysis"></div>
+
+    <div class="nav">
+      <button id="grammarRef" class="secondary">📖 Grammar</button>
+      <button id="stats" class="secondary">📈 Stats</button>
+      <button id="talk" class="secondary">💬 对话</button>
+      <button id="analyzer" class="secondary">🔬 Analyzer</button>
+      <button id="map" class="secondary">🗺 Routes</button>
+      <button id="library" class="secondary">📚 Library</button>
+    </div>
+
+    <div id="suggestWrap" style="display:none">
+      <div class="label" style="margin:4px 0 4px">You keep looking these up:</div>
+      <ul id="suggest"></ul>
+    </div>
+
+    <div class="hint" id="countLine"></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="icons/icon32.png" />
+    <title>Grammar Reference</title>
+    <style>
+      body {
+        margin: 0 auto; max-width: 760px; padding: 32px 16px 64px;
+        background: #15161a; color: #e8e8ea;
+        font: 15px/1.6 -apple-system, "Helvetica Neue", "PingFang SC", sans-serif;
+      }
+      h1 { font-size: 20px; }
+      .bar { display: flex; gap: 8px; margin: 16px 0; position: sticky; top: 0; background: #15161a; padding: 10px 0; }
+      input[type="search"] {
+        flex: 1; background: #1c1d21; color: #e8e8ea; border: 1px solid #3a3b40;
+        border-radius: 8px; padding: 9px 12px; font-size: 14px;
+      }
+      select {
+        background: #1c1d21; color: #e8e8ea; border: 1px solid #3a3b40;
+        border-radius: 8px; padding: 9px; font-size: 14px;
+      }
+      .pt { border-bottom: 1px solid #26272c; padding: 10px 0; }
+      .pt a { color: #6fc3ff; text-decoration: none; font-weight: 600; }
+      .pt a:hover { text-decoration: underline; }
+      .lvl {
+        display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px;
+        border-radius: 8px; color: #15161a; margin-right: 8px; vertical-align: 1px;
+      }
+      .lvl-A1 { background: #7ed98a; } .lvl-A2 { background: #a8d96f; }
+      .lvl-B1 { background: #d9cf6f; } .lvl-B2 { background: #d9846f; }
+      .lvl-C1 { background: #b06fd9; }
+      .pat { color: #f0c674; margin-left: 8px; }
+      .ex { color: #9a9ba2; font-size: 14px; margin-top: 2px; }
+      .save {
+        float: right; background: #2c2d32; color: #c3c2b7; border: 1px solid #3a3b40;
+        border-radius: 6px; padding: 3px 10px; font-size: 11px; cursor: pointer;
+      }
+      .save:hover:not(:disabled) { border-color: #2f6fed; color: #e8e8ea; }
+      .save:disabled { color: #7ed98a; cursor: default; }
+      .count { color: #8a8b92; font-size: 13px; }
+      .attr { color: #6c6d74; font-size: 12px; margin-top: 40px; line-height: 1.5; }
+      .attr a { color: #8a8b92; }
+    </style>
+  </head>
+  <body>
+    <h1>中文语法 Grammar Reference</h1>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search patterns… (e.g. 把, comparison, le)" />
+      <select id="lvl">
+        <option value="">All levels</option>
+        <option value="A1">A1</option>
+        <option value="A2">A2</option>
+        <option value="B1">B1</option>
+        <option value="B2">B2</option>
+        <option value="C1">C1</option>
+      </select>
+    </div>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+    <div class="attr">
+      Grammar point inventory from the
+      <a href="https://resources.allsetlearning.com/chinese/grammar/" target="_blank" rel="noopener">Chinese Grammar Wiki</a>
+      by <a href="https://www.allsetlearning.com/" target="_blank" rel="noopener">AllSet Learning</a>, used under
+      <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>
+      for personal, non-commercial study. Articles open on their site.
+    </div>
+    <script src="grammar-page.js"></script>
+  </body>
+</html>

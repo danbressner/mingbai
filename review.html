@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="icons/icon32.png" />
+    <title>Mingbai Review</title>
+    <style>
+      body {
+        margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        background: #15161a; color: #e8e8ea;
+        font: 15px/1.5 -apple-system, "Helvetica Neue", "PingFang SC", sans-serif;
+      }
+      #progress { position: fixed; top: 16px; color: #8a8b92; font-size: 13px; }
+      .card { width: min(560px, 92vw); text-align: center; padding: 24px; }
+      .word { font-size: 64px; line-height: 1.2; }
+      .sentence { font-size: 28px; line-height: 1.6; }
+      .sentence .blank {
+        display: inline-block; min-width: 2.2em; border-bottom: 2px solid #6fc3ff;
+        color: #6fc3ff; margin: 0 2px;
+      }
+      .trad { color: #9a9ba2; font-size: 28px; margin-top: 4px; }
+      .kind { color: #8a8b92; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+      .kind .g { color: #f0c674; }
+      .hsk {
+        display: inline-block; font-size: 11px; font-weight: 600;
+        padding: 2px 8px; border-radius: 9px; color: #15161a; margin: 10px 4px 0;
+      }
+      .hsk-1 { background: #7ed98a; } .hsk-2 { background: #a8d96f; }
+      .hsk-3 { background: #d9cf6f; } .hsk-4 { background: #d9a86f; }
+      .hsk-5 { background: #d9846f; } .hsk-6 { background: #d96f8a; }
+      .hsk-7 { background: #b06fd9; }
+      .t1 { color: #e06c6c; } .t2 { color: #78c878; }
+      .t3 { color: #6fa8ff; } .t4 { color: #c08ae0; } .t5 { color: #b8b9be; }
+      #speak {
+        background: none; border: 1px solid #3a3b40; width: auto;
+        padding: 6px 14px; font-size: 16px; margin-top: 10px; border-radius: 20px;
+      }
+      .answer { margin-top: 18px; min-height: 100px; }
+      .pinyin { color: #6fc3ff; font-size: 26px; }
+      .defs { color: #cfd0d4; margin-top: 10px; font-size: 16px; }
+      .defs div { margin: 3px 0; }
+      .expl { color: #cfd0d4; font-size: 15px; margin-top: 12px; max-width: 460px; margin-left: auto; margin-right: auto; }
+      .tpl { color: #f0c674; font-size: 17px; margin-top: 10px; }
+      button {
+        border: 0; border-radius: 8px; cursor: pointer; color: #fff;
+        font-size: 14px; padding: 12px 0; width: 112px; background: #3a3b40;
+      }
+      button .iv { display: block; font-size: 11px; opacity: 0.75; margin-top: 2px; }
+      #reveal { background: #2f6fed; width: 240px; padding: 14px 0; font-size: 15px; }
+      .grades, .choices { display: none; gap: 10px; margin-top: 26px; justify-content: center; flex-wrap: wrap; }
+      .g1 { background: #a33c3c; } .g2 { background: #a3793c; }
+      .g3 { background: #2f6fed; } .g4 { background: #3c9a52; }
+      .choice { width: auto; min-width: 86px; padding: 12px 18px; font-size: 18px; background: #2c2d32; border: 1px solid #3a3b40; }
+      .choice.correct { background: #2a5c38; border-color: #3c9a52; }
+      .choice.wrong { background: #6b2f2f; border-color: #a33c3c; }
+      .verdict { margin-top: 14px; font-size: 15px; }
+      .verdict.ok { color: #7ed98a; }
+      .verdict.no { color: #d9846f; }
+      #write { display: none; margin-top: 22px; border-top: 1px solid #2c2d32; padding-top: 16px; }
+      #write textarea {
+        width: 100%; box-sizing: border-box; background: #1c1d21; color: #e8e8ea;
+        border: 1px solid #3a3b40; border-radius: 8px; padding: 10px;
+        font: 17px/1.5 inherit; min-height: 56px; resize: vertical;
+      }
+      #write .row { display: flex; gap: 8px; margin-top: 8px; justify-content: center; }
+      #writeToggle { background: none; color: #8a8b92; width: auto; font-size: 12px; margin-top: 18px; }
+      #feedback { margin-top: 12px; font-size: 14px; color: #cfd0d4; text-align: left; }
+      #feedback .hint { color: #f0c674; }
+      #feedback .corr { color: #7ed98a; font-size: 16px; }
+      .hint-bar { position: fixed; bottom: 18px; color: #6c6d74; font-size: 12px; }
+      #done { display: none; text-align: center; }
+      #done .big { font-size: 40px; margin-bottom: 8px; }
+      .controls { margin-top: 26px; }
+      .small { font-size: 12px; color: #8a8b92; }
+    </style>
+  </head>
+  <body>
+    <div id="progress"></div>
+    <div class="card" id="card">
+      <div class="kind" id="kind"></div>
+      <div id="front"></div>
+      <div id="hsk"></div>
+      <button id="speak" title="Listen (S)">🔊</button>
+      <div class="choices" id="choices"></div>
+      <div class="answer" id="answer"></div>
+      <div class="grades" id="grades">
+        <button class="g1" data-g="1">Again<span class="iv"></span></button>
+        <button class="g2" data-g="2">Hard<span class="iv"></span></button>
+        <button class="g3" data-g="3">Good<span class="iv"></span></button>
+        <button class="g4" data-g="4">Easy<span class="iv"></span></button>
+      </div>
+      <button id="writeToggle">✍️ Practice writing with this pattern</button>
+      <div id="write">
+        <textarea id="writeInput" lang="zh" placeholder="用这个句型写一个句子…"></textarea>
+        <div class="row">
+          <button id="writeCheck" class="g3" style="width:auto;padding:10px 18px">Check my sentence</button>
+          <button id="writeReveal" style="width:auto;padding:10px 18px">Show correction</button>
+        </div>
+        <div id="feedback"></div>
+      </div>
+    </div>
+    <div id="done">
+      <div class="big">🎉</div>
+      <div id="doneMsg"></div>
+    </div>
+    <div class="hint-bar">Space = show · 1–4 = grade · S = listen · W = write</div>
+    <script src="lib/vendor/hanzi-writer.min.js"></script>
+    <script type="module" src="review.js"></script>
+  </body>
+</html>

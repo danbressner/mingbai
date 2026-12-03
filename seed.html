@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Dev utility: seeds demo data into extension storage for screenshots and
+     testing. Open chrome-extension://<id>/seed.html?preset=full|gloss|zebra|clean
+     Never linked from product UI. -->
+<html>
+  <head><meta charset="utf-8" /><title>Mingbai seed</title></head>
+  <body style="background:#15161a;color:#7ed98a;font:14px monospace;padding:30px">
+    <div id="out">seeding…</div>
+    <!-- holds the load event while seeding talks to the service worker (capture rig) -->
+    <img src="http://localhost:8124/delay" style="display:none" alt="" />
+    <script type="module" src="seed.js"></script>
+  </body>
+</html>

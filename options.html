@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="icons/icon32.png" />
+    <title>Mingbai Settings</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0 auto; max-width: 640px; padding: 36px 20px 64px;
+        background: #0d0d0d; color: #e8e8ea;
+        font: 14px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+      }
+      h1 { font-size: 18px; display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+      .card {
+        background: #1a1a19; border: 1px solid rgba(255,255,255,0.10);
+        border-radius: 12px; padding: 4px 18px; margin-bottom: 16px;
+      }
+      .card h2 {
+        font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: #898781; margin: 14px 0 4px;
+      }
+      .row {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; padding: 11px 0; border-top: 1px solid #26272c;
+      }
+      .row:first-of-type, h2 + .row { border-top: none; }
+      .lbl { font-size: 13.5px; }
+      .sub { display: block; color: #8a8b92; font-size: 11.5px; margin-top: 1px; max-width: 380px; }
+      select, input[type="password"], input[type="text"] {
+        background: #26272c; color: #e8e8ea; border: 1px solid #3a3b40;
+        border-radius: 7px; padding: 6px 9px; font-size: 12.5px;
+      }
+      input[type="password"], input[type="text"] { width: 240px; }
+      .switch { position: relative; width: 36px; height: 20px; flex: none; }
+      .switch input { opacity: 0; width: 0; height: 0; }
+      .slider { position: absolute; inset: 0; background: #3a3b40; border-radius: 10px; transition: 0.15s; cursor: pointer; }
+      .slider:before { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; left: 2px; top: 2px; background: #fff; transition: 0.15s; }
+      input:checked + .slider { background: #2f6fed; }
+      input:checked + .slider:before { transform: translateX(16px); }
+      button {
+        background: #26272c; color: #e8e8ea; border: 1px solid #3a3b40;
+        border-radius: 7px; padding: 7px 14px; font-size: 12.5px; cursor: pointer;
+      }
+      button:hover { border-color: #2f6fed; }
+      button.primary { background: #2f6fed; border-color: #2f6fed; color: #fff; }
+      .counts { color: #8a8b92; font-size: 12.5px; }
+      .kbd-note { color: #6c6d74; font-size: 11.5px; margin-top: 20px; line-height: 1.8; }
+      kbd { background: #26272c; border: 1px solid #3a3b40; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: 11px ui-monospace, monospace; }
+    </style>
+  </head>
+  <body>
+    <h1><img src="icons/icon32.png" width="22" height="22" alt="" />明白 Mingbai — Settings</h1>
+
+    <div class="card">
+      <h2>Reading</h2>
+      <div class="row"><span class="lbl">Highlight saved words on pages<span class="sub">Green marks everywhere a word you're learning appears</span></span>
+        <label class="switch"><input type="checkbox" id="highlightKnown" /><span class="slider"></span></label></div>
+      <div class="row"><span class="lbl">Gloss unknown words <kbd>Alt+G</kbd><span class="sub">Textbook-style pinyin + meaning above words beyond your level</span></span>
+        <label class="switch"><input type="checkbox" id="glossMode" /><span class="slider"></span></label></div>
+      <div class="row"><span class="lbl">Show word boundaries (zebra)<span class="sub">Alternating tints reveal segmentation across the page</span></span>
+        <label class="switch"><input type="checkbox" id="zebra" /><span class="slider"></span></label></div>
+      <div class="row"><span class="lbl">Dock popup in corner<span class="sub">The card pins bottom-right instead of floating near the text</span></span>
+        <label class="switch"><input type="checkbox" id="docked" /><span class="slider"></span></label></div>
+      <div class="row"><span class="lbl">Popup dwell delay<span class="sub">How long the cursor must rest before the pill appears</span></span>
+        <select id="dwellMs"><option value="150">Fast · 150 ms</option><option value="260">Normal · 260 ms</option><option value="420">Relaxed · 420 ms</option></select></div>
+      <div class="row"><span class="lbl">My level (assumed known)<span class="sub">Words at or below this HSK level aren't glossed or counted unknown</span></span>
+        <select id="hskLevel"><option value="0">None</option><option value="1">HSK 1</option><option value="2">HSK 2</option><option value="3">HSK 3</option><option value="4">HSK 4</option><option value="5">HSK 5</option><option value="6">HSK 6</option><option value="7">HSK 7–9</option></select></div>
+    </div>
+
+    <div class="card">
+      <h2>Reviews</h2>
+      <div class="row"><span class="lbl">🎧 Listening cards<span class="sub">Share of word reviews that play audio before showing the hanzi</span></span>
+        <select id="listenRatio"><option value="0">Off</option><option value="0.25">1 in 4</option><option value="0.33">1 in 3</option><option value="0.5">Half</option></select></div>
+      <div class="row"><span class="lbl">Type answers in grammar cloze<span class="sub">Type hanzi or pinyin instead of choosing from options</span></span>
+        <label class="switch"><input type="checkbox" id="typedCloze" /><span class="slider"></span></label></div>
+    </div>
+
+    <div class="card">
+      <h2>AI — bring your own keys</h2>
+      <div class="row"><span class="lbl">Anthropic API key<span class="sub">Powers translation (T), sentence feedback, quizzes, and 对话. Stored locally; sent only to api.anthropic.com.</span></span>
+        <input id="apiKey" type="password" placeholder="sk-ant-…" /></div>
+      <div class="row"><span class="lbl">Model</span>
+        <select id="feedbackModel"><option value="claude-opus-5-5">Opus 5.5 (best)</option><option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option></select></div>
+      <div class="row"><span class="lbl">Deep grammar scan<span class="sub">When the detectors find nothing in a sentence lens, ask Claude once and cache the answer. Catches separable verbs, topic-comment, serial verbs.</span></span>
+        <label class="switch"><input type="checkbox" id="llmGrammar" /><span class="slider"></span></label></div>
+      <div class="row"><span class="lbl">Google Cloud TTS key<span class="sub">Neural Mandarin voices; audio is cached so repeats are free. Without it, system voices are used.</span></span>
+        <input id="ttsKey" type="password" placeholder="AIza…" /></div>
+      <div class="row"><span class="lbl">Voice</span>
+        <span style="display:flex;gap:8px"><select id="ttsVoice"><option value="cmn-CN-Wavenet-A">Wavenet A (f)</option><option value="cmn-CN-Wavenet-B">Wavenet B (m)</option><option value="cmn-CN-Wavenet-C">Wavenet C (m)</option><option value="cmn-CN-Wavenet-D">Wavenet D (f)</option></select>
+        <button id="ttsTest">▶ Test</button></span></div>
+    </div>
+
+    <div class="card">
+      <h2>Data</h2>
+      <div class="row"><span class="lbl counts" id="counts">…</span>
+        <span style="display:flex;gap:8px">
+          <button id="exportTsv">Export TSV</button>
+          <button id="backup">⬇ Backup</button>
+          <button id="restoreBtn">⬆ Restore</button>
+          <input type="file" id="restoreFile" accept=".json" style="display:none" />
+        </span></div>
+    </div>
+
+    <p class="kbd-note">
+      On any page: <kbd>A</kbd> save word · <kbd>G</kbd> save pattern · <kbd>S</kbd> 🔊 · <kbd>D</kbd> 🐢 slow ·
+      <kbd>T</kbd> translate · <kbd>X</kbd> sentence lens · <kbd>P</kbd> pin · <kbd>W</kbd> analyzer ·
+      <kbd>R</kbd> wiki article · <kbd>⇧</kbd> expand · <kbd>?</kbd> hints · <kbd>Alt+M</kbd> toggle lookup
+    </p>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

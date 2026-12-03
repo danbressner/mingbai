@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Scripts that drive the extension in Chrome for Testing, for dogfooding and screenshots.",
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}

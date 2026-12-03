@@ -1,0 +1,46 @@
+/* Styles for the CSS Custom Highlight API ranges that mark the exact word
+   the hover popup is describing. Blue = unsaved, green = in your vocab. */
+::highlight(mingbai-word) {
+  background-color: rgba(47, 111, 237, 0.32);
+}
+::highlight(mingbai-word-saved) {
+  background-color: rgba(60, 180, 90, 0.32);
+}
+/* Inline glosses on unknown words (graded reading mode). */
+ruby.mingbai-gloss {
+  text-decoration: underline dotted rgba(192, 138, 62, 0.75);
+  text-underline-offset: 3px;
+}
+ruby.mingbai-gloss rt {
+  font-size: 0.5em;
+  color: rgba(140, 140, 148, 0.95);
+  font-family: -apple-system, "Helvetica Neue", sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  padding: 0 4px; /* keep adjacent annotations from running together */
+  ruby-align: center;
+}
+
+/* The hovered sentence (faint wash) and its grammar markers (amber): the
+   structure layer. Both halves of paired constructions light up together. */
+::highlight(mingbai-sentence) {
+  background-color: rgba(111, 195, 255, 0.08);
+}
+::highlight(mingbai-marker) {
+  background-color: rgba(240, 198, 116, 0.45);
+}
+/* Zebra: alternating faint tints reveal word segmentation page-wide. */
+::highlight(mingbai-zebra-a) {
+  background-color: rgba(128, 148, 190, 0.12);
+}
+::highlight(mingbai-zebra-b) {
+  background-color: transparent;
+}
+
+/* Saved words marked everywhere on the page (subtler than the hover mark). */
+::highlight(mingbai-known) {
+  background-color: rgba(60, 180, 90, 0.14);
+  text-decoration: underline;
+  text-decoration-color: rgba(60, 180, 90, 0.55);
+  text-decoration-style: dotted;
+}
